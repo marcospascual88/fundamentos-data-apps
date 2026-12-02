@@ -35,8 +35,8 @@ st.subheader("Control del tiempo de respuesta")
 
 objetivo = 30  # Objetivo orientativo
 
-if not filtrado.empty:
-    tiempo_medio = filtrado["tiempo_respuesta_min"].mean()
+if not filtrados.empty:
+    tiempo_medio = filtrados["tiempo_respuesta_min"].mean()
 
     col1, col2 = st.columns(2)
     col1.metric("Tiempo medio", f"{tiempo_medio:.1f} min")
