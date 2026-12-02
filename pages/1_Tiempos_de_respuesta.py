@@ -33,7 +33,7 @@ st.plotly_chart(grafico, use_container_width=True)
 
 st.subheader("Control del tiempo de respuesta")
 
-objetivo = 30  # Valor orientativo en segundos
+objetivo = 100  # Valor orientativo en segundos
 
 if not filtrados.empty:
     tiempo_medio = filtrados["tiempo_resp_s"].mean()
