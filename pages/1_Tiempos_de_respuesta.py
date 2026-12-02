@@ -29,3 +29,22 @@ por_hora = resumen_por_hora_y_tipo(filtrados, percentil)
 grafico = px.bar(por_hora, x="hora", y="tiempo", color="tipo_evento", barmode="group", labels={"hora": "Hora del día", "tiempo": f"P{percentil} (segundos)", "tipo_evento": "Tipo de evento"})
 grafico.update_xaxes(dtick=1)
 st.plotly_chart(grafico, use_container_width=True)
+
+
+st.subheader("Control del tiempo de respuesta")
+
+objetivo = 30  # Objetivo orientativo
+
+if not filtrado.empty:
+    tiempo_medio = filtrado["tiempo_respuesta_min"].mean()
+
+    col1, col2 = st.columns(2)
+    col1.metric("Tiempo medio", f"{tiempo_medio:.1f} min")
+    col2.metric("Objetivo", f"{objetivo} min")
+
+    if tiempo_medio <= objetivo:
+        st.success("Dentro del objetivo")
+    else:
+        st.warning("Por encima del objetivo")
+else:
+    st.info("No hay datos")
