@@ -33,14 +33,15 @@ st.plotly_chart(grafico, use_container_width=True)
 
 st.subheader("Control del tiempo de respuesta")
 
-objetivo = 30  # Objetivo orientativo
+objetivo = 30  # Valor orientativo en segundos
 
 if not filtrados.empty:
-    tiempo_medio = filtrados["tiempo_respuesta_min"].mean()
+    tiempo_medio = filtrados["tiempo_resp_s"].mean()
 
     col1, col2 = st.columns(2)
-    col1.metric("Tiempo medio", f"{tiempo_medio:.1f} min")
-    col2.metric("Objetivo", f"{objetivo} min")
+
+    col1.metric("Tiempo medio", f"{tiempo_medio:.1f} s")
+    col2.metric("Objetivo orientativo", f"{objetivo} s")
 
     if tiempo_medio <= objetivo:
         st.success("Dentro del objetivo")
@@ -48,3 +49,4 @@ if not filtrados.empty:
         st.warning("Por encima del objetivo")
 else:
     st.info("No hay datos")
+
