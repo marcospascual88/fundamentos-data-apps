@@ -21,8 +21,12 @@ st.subheader("Comparación por tipo de evento")
 st.dataframe(tabla.rename(columns={"tipo_evento": "Tipo de evento", "eventos": "Número de eventos", "tiempo": f"P{percentil} (segundos)"}), hide_index=True, use_container_width=True, column_config={f"P{percentil} (segundos)": st.column_config.NumberColumn(format="%.1f")})
 
 peor = tabla.iloc[0]
-st.info(f"Con los filtros actuales, el tipo de evento con mayor P{percentil} es **{peor['tipo_evento']}**, con **{peor['tiempo']:.1f} segundos**. Se han registrado {int(peor['eventos'])} eventos de este tipo.")
 
+st.info(
+    f"Para el percentil {percentil} seleccionado, el tipo de evento "
+    f"con peor resultado es **{peor['tipo_evento']}**, "
+    f"con un valor de **{peor['tiempo']:.1f} segundos**."
+)
 st.subheader("Tiempos de respuesta según la hora")
 st.caption("Cada barra muestra el percentil seleccionado para una hora y un tipo de evento.")
 por_hora = resumen_por_hora_y_tipo(filtrados, percentil)
